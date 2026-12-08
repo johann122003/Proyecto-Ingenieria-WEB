@@ -33,9 +33,11 @@ export default await Env.create(new URL('../', import.meta.url), {
 
   /*
   |----------------------------------------------------------
-  | Variables for admin seeder
+  | Variables for admin and rrhh seeders
   |----------------------------------------------------------
   */
   ADMIN_EMAIL: Env.schema.string.optional(),
   ADMIN_PASSWORD: Env.schema.string.optional(),
+  RRHH_EMAIL: Env.schema.string.optional(),
+  RRHH_PASSWORD: Env.schema.string.optional(),
 })

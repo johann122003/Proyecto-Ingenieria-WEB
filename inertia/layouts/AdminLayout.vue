@@ -36,6 +36,8 @@ const logout = () => {
         <Link href="/admin/habilidades" class="nav-link">Habilidades</Link>
         <Link href="/admin/proyectos" class="nav-link">Proyectos</Link>
         <Link href="/admin/requerimientos" class="nav-link">Requerimientos</Link>
+        <Link href="/admin/asignacion" class="nav-link">Asignación</Link>
+        <Link href="/consulta" class="nav-link">Consulta</Link>
         <span class="nav-separator">|</span>
         <Link href="/dashboard" class="nav-link">Ir a Dashboard de Usuario</Link>
       </nav>

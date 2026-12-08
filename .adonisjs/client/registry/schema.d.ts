@@ -79,6 +79,18 @@ export interface Registry {
       errorResponse: unknown
     }
   }
+  'consulta.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/consulta'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/consulta_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/consulta_controller').default['index']>>>
+    }
+  }
   'admin.index': {
     methods: ["GET","HEAD"]
     pattern: '/admin'
@@ -89,6 +101,54 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_controller').default['index']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_controller').default['index']>>>
+    }
+  }
+  'admin.asignacion.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/admin/asignacion'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['index']>>>
+    }
+  }
+  'admin.asignacion.generar': {
+    methods: ["POST"]
+    pattern: '/admin/asignacion/generar'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/asignacion').propuestaAsignacionValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/asignacion').propuestaAsignacionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['generar']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['generar']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.asignacion.aprobar': {
+    methods: ["POST"]
+    pattern: '/admin/asignacion/aprobar'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/asignacion').propuestaAsignacionValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/asignacion').propuestaAsignacionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['aprobar']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['aprobar']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.asignacion.rechazar': {
+    methods: ["POST"]
+    pattern: '/admin/asignacion/rechazar'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['rechazar']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/asignacion_controller').default['rechazar']>>>
     }
   }
   'admin.api.desarrolladores_por_rol': {

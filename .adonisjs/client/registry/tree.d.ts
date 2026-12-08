@@ -12,8 +12,17 @@ export interface ApiDefinition {
     store: typeof routes['signup.store']
   }
   dashboard: typeof routes['dashboard']
+  consulta: {
+    index: typeof routes['consulta.index']
+  }
   admin: {
     index: typeof routes['admin.index']
+    asignacion: {
+      index: typeof routes['admin.asignacion.index']
+      generar: typeof routes['admin.asignacion.generar']
+      aprobar: typeof routes['admin.asignacion.aprobar']
+      rechazar: typeof routes['admin.asignacion.rechazar']
+    }
     api: {
       desarrolladoresPorRol: typeof routes['admin.api.desarrolladores_por_rol']
     }

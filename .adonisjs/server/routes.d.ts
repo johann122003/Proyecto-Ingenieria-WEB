@@ -10,7 +10,12 @@ export type ScannedRoutes = {
     'signup.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'consulta.index': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.index': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.generar': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.aprobar': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.rechazar': { paramsTuple?: []; params?: {} }
     'admin.api.desarrolladores_por_rol': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.asignar_habilidad': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.guardar_asignar_habilidad': { paramsTuple?: []; params?: {} }
@@ -43,7 +48,9 @@ export type ScannedRoutes = {
     'session.create': { paramsTuple?: []; params?: {} }
     'signup.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'consulta.index': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.index': { paramsTuple?: []; params?: {} }
     'admin.api.desarrolladores_por_rol': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.asignar_habilidad': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.index': { paramsTuple?: []; params?: {} }
@@ -63,7 +70,9 @@ export type ScannedRoutes = {
     'session.create': { paramsTuple?: []; params?: {} }
     'signup.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'consulta.index': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.index': { paramsTuple?: []; params?: {} }
     'admin.api.desarrolladores_por_rol': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.asignar_habilidad': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.index': { paramsTuple?: []; params?: {} }
@@ -83,6 +92,9 @@ export type ScannedRoutes = {
     'session.store': { paramsTuple?: []; params?: {} }
     'signup.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.generar': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.aprobar': { paramsTuple?: []; params?: {} }
+    'admin.asignacion.rechazar': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.guardar_asignar_habilidad': { paramsTuple?: []; params?: {} }
     'admin.desarrolladores.store': { paramsTuple?: []; params?: {} }
     'admin.habilidades.store': { paramsTuple?: []; params?: {} }

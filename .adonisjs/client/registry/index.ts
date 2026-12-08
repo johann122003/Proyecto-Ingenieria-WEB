@@ -42,11 +42,41 @@ const routes = {
     tokens: [{"old":"/dashboard","type":0,"val":"dashboard","end":""}],
     types: placeholder as Registry['dashboard']['types'],
   },
+  'consulta.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/consulta',
+    tokens: [{"old":"/consulta","type":0,"val":"consulta","end":""}],
+    types: placeholder as Registry['consulta.index']['types'],
+  },
   'admin.index': {
     methods: ["GET","HEAD"],
     pattern: '/admin',
     tokens: [{"old":"/admin","type":0,"val":"admin","end":""}],
     types: placeholder as Registry['admin.index']['types'],
+  },
+  'admin.asignacion.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/admin/asignacion',
+    tokens: [{"old":"/admin/asignacion","type":0,"val":"admin","end":""},{"old":"/admin/asignacion","type":0,"val":"asignacion","end":""}],
+    types: placeholder as Registry['admin.asignacion.index']['types'],
+  },
+  'admin.asignacion.generar': {
+    methods: ["POST"],
+    pattern: '/admin/asignacion/generar',
+    tokens: [{"old":"/admin/asignacion/generar","type":0,"val":"admin","end":""},{"old":"/admin/asignacion/generar","type":0,"val":"asignacion","end":""},{"old":"/admin/asignacion/generar","type":0,"val":"generar","end":""}],
+    types: placeholder as Registry['admin.asignacion.generar']['types'],
+  },
+  'admin.asignacion.aprobar': {
+    methods: ["POST"],
+    pattern: '/admin/asignacion/aprobar',
+    tokens: [{"old":"/admin/asignacion/aprobar","type":0,"val":"admin","end":""},{"old":"/admin/asignacion/aprobar","type":0,"val":"asignacion","end":""},{"old":"/admin/asignacion/aprobar","type":0,"val":"aprobar","end":""}],
+    types: placeholder as Registry['admin.asignacion.aprobar']['types'],
+  },
+  'admin.asignacion.rechazar': {
+    methods: ["POST"],
+    pattern: '/admin/asignacion/rechazar',
+    tokens: [{"old":"/admin/asignacion/rechazar","type":0,"val":"admin","end":""},{"old":"/admin/asignacion/rechazar","type":0,"val":"asignacion","end":""},{"old":"/admin/asignacion/rechazar","type":0,"val":"rechazar","end":""}],
+    types: placeholder as Registry['admin.asignacion.rechazar']['types'],
   },
   'admin.api.desarrolladores_por_rol': {
     methods: ["GET","HEAD"],

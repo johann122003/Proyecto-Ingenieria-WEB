@@ -4,6 +4,7 @@ import Habilidad from '#models/habilidad'
 import Desarrollador from '#models/desarrollador'
 import Proyecto from '#models/proyecto'
 import Requerimiento from '#models/requerimiento'
+import Asignacion from '#models/asignacion'
 import { ROLES_DISPONIBLES } from '#constants/roles'
 
 export default class extends BaseSeeder {
@@ -22,10 +23,7 @@ export default class extends BaseSeeder {
 
     const habilidadesMap: Record<string, Habilidad> = {}
     for (const nombre of habilidadesNombres) {
-      const habilidad = await Habilidad.updateOrCreate(
-        { nombre },
-        { nombre }
-      )
+      const habilidad = await Habilidad.updateOrCreate({ nombre }, { nombre })
       habilidadesMap[nombre] = habilidad
     }
 
@@ -108,6 +106,7 @@ export default class extends BaseSeeder {
       },
     ]
 
+    const desarrolladoresMap: Record<string, Desarrollador> = {}
     for (const dev of desarrolladoresData) {
       const desarrollador = await Desarrollador.updateOrCreate(
         { nombre: dev.nombre },
@@ -119,6 +118,7 @@ export default class extends BaseSeeder {
           horasContrato: dev.horasContrato,
         }
       )
+      desarrolladoresMap[dev.nombre] = desarrollador
 
       const syncMap: Record<number, { nivel: string }> = {}
       for (const h of dev.habilidades) {
@@ -130,8 +130,7 @@ export default class extends BaseSeeder {
       await desarrollador.related('habilidades').sync(syncMap)
     }
 
-    // 3. 3 Proyectos (incluyendo Plataforma E-commerce con 20000 USD)
-    // Fechas límites futuras respetando regla de no anterior a hoy
+    // 3. Proyectos originales + proyectos de demostración de los tres escenarios del core
     const proyectosData = [
       {
         nombre: 'Plataforma E-commerce',
@@ -166,8 +165,52 @@ export default class extends BaseSeeder {
           { rolRequerido: ROLES_DISPONIBLES[3], horasEstimadas: 20 }, // 'DevOps'
         ],
       },
+      // Proyecto activo con asignaciones ya guardadas que consume horas libres de Fullstack
+      {
+        nombre: 'Demo carga base activa',
+        presupuesto: 30000,
+        fechaLimite: DateTime.now().plus({ days: 45 }).startOf('day'),
+        estado: 'En Progreso',
+        requerimientos: [
+          { rolRequerido: ROLES_DISPONIBLES[2], horasEstimadas: 295 }, // 'Fullstack'
+          { rolRequerido: ROLES_DISPONIBLES[1], horasEstimadas: 40 }, // 'Backend Node.js'
+        ],
+      },
+      // Escenario 1: Propuesta regular sin horas extra
+      {
+        nombre: 'Demo regular',
+        presupuesto: 15000,
+        fechaLimite: DateTime.now().plus({ days: 30 }).startOf('day'),
+        estado: 'Planificación',
+        requerimientos: [
+          { rolRequerido: ROLES_DISPONIBLES[0], horasEstimadas: 40 }, // 'Desarrollador React'
+          { rolRequerido: ROLES_DISPONIBLES[1], horasEstimadas: 20 }, // 'Backend Node.js'
+        ],
+      },
+      // Escenario 2: Propuesta con cuello de botella y horas extra
+      {
+        nombre: 'Demo con horas extra',
+        presupuesto: 20000,
+        fechaLimite: DateTime.now().plus({ days: 30 }).startOf('day'),
+        estado: 'Planificación',
+        requerimientos: [
+          { rolRequerido: ROLES_DISPONIBLES[2], horasEstimadas: 40 }, // 'Fullstack' (25h libres + 15h extra)
+          { rolRequerido: ROLES_DISPONIBLES[1], horasEstimadas: 20 }, // 'Backend Node.js'
+        ],
+      },
+      // Escenario 3: Propuesta inviable por exceder capacidad normal y tope de horas extra
+      {
+        nombre: 'Demo inviable',
+        presupuesto: 12000,
+        fechaLimite: DateTime.now().plus({ days: 10 }).startOf('day'),
+        estado: 'Planificación',
+        requerimientos: [
+          { rolRequerido: ROLES_DISPONIBLES[2], horasEstimadas: 200 }, // 'Fullstack'
+        ],
+      },
     ]
 
+    const proyectosMap: Record<string, Proyecto> = {}
     for (const p of proyectosData) {
       const proyecto = await Proyecto.updateOrCreate(
         { nombre: p.nombre },
@@ -178,6 +221,7 @@ export default class extends BaseSeeder {
           estado: p.estado,
         }
       )
+      proyectosMap[p.nombre] = proyecto
 
       for (const req of p.requerimientos) {
         await Requerimiento.updateOrCreate(
@@ -189,6 +233,50 @@ export default class extends BaseSeeder {
             proyectoId: proyecto.id,
             rolRequerido: req.rolRequerido,
             horasEstimadas: req.horasEstimadas,
+          }
+        )
+      }
+    }
+
+    // 4. Asignaciones iniciales idempotentes en "Demo carga base activa"
+    // Consumen 145h de David Morales y 150h de Valeria Castro (dejando 15h y 10h libres en 30 días)
+    // y 40h de Carlos Rodríguez (dejando 120h libres en 30 días).
+    const proyectoCargaBase = proyectosMap['Demo carga base activa']
+    if (proyectoCargaBase) {
+      const asignacionesDemo = [
+        {
+          desarrollador: desarrolladoresMap['David Morales'],
+          horasNormales: 145,
+          horasExtras: 0,
+          costoTotal: 145 * 60,
+        },
+        {
+          desarrollador: desarrolladoresMap['Valeria Castro'],
+          horasNormales: 150,
+          horasExtras: 0,
+          costoTotal: 150 * 65,
+        },
+        {
+          desarrollador: desarrolladoresMap['Carlos Rodríguez'],
+          horasNormales: 40,
+          horasExtras: 0,
+          costoTotal: 40 * 50,
+        },
+      ]
+
+      for (const item of asignacionesDemo) {
+        if (!item.desarrollador) continue
+        await Asignacion.updateOrCreate(
+          {
+            proyectoId: proyectoCargaBase.id,
+            desarrolladorId: item.desarrollador.id,
+          },
+          {
+            proyectoId: proyectoCargaBase.id,
+            desarrolladorId: item.desarrollador.id,
+            horasNormales: item.horasNormales,
+            horasExtras: item.horasExtras,
+            costoTotal: item.costoTotal,
           }
         )
       }

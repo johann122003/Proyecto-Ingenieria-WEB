@@ -9,6 +9,7 @@ type ExtractProps<T> = Omit<
 
 declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
+    'admin/asignacion/index': ExtractProps<(typeof import('../../inertia/pages/admin/asignacion/index.vue'))['default']>
     'admin/desarrolladores/asignar_habilidad': ExtractProps<(typeof import('../../inertia/pages/admin/desarrolladores/asignar_habilidad.vue'))['default']>
     'admin/desarrolladores/create': ExtractProps<(typeof import('../../inertia/pages/admin/desarrolladores/create.vue'))['default']>
     'admin/desarrolladores/edit': ExtractProps<(typeof import('../../inertia/pages/admin/desarrolladores/edit.vue'))['default']>
@@ -25,6 +26,7 @@ declare module '@adonisjs/inertia/types' {
     'admin/requerimientos/index': ExtractProps<(typeof import('../../inertia/pages/admin/requerimientos/index.vue'))['default']>
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.vue'))['default']>
     'auth/signup': ExtractProps<(typeof import('../../inertia/pages/auth/signup.vue'))['default']>
+    'consulta/index': ExtractProps<(typeof import('../../inertia/pages/consulta/index.vue'))['default']>
     'Dashboard': ExtractProps<(typeof import('../../inertia/pages/Dashboard.vue'))['default']>
     'errors/not_found': ExtractProps<(typeof import('../../inertia/pages/errors/not_found.vue'))['default']>
     'errors/server_error': ExtractProps<(typeof import('../../inertia/pages/errors/server_error.vue'))['default']>

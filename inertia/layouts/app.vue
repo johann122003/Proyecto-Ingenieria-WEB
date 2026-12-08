@@ -44,6 +44,22 @@ const nav: NavItem[] = [{ label: 'Dashboard', route: 'dashboard', icon: House }]
         <Shield :size="14" />
         Panel Admin
       </Link>
+      <Link
+        v-if="user?.rol === 'admin'"
+        href="/admin/asignacion"
+        class="subnav__item"
+        style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+      >
+        Asignación
+      </Link>
+      <Link
+        v-if="user?.rol === 'admin' || user?.rol === 'rrhh'"
+        href="/consulta"
+        class="subnav__item"
+        style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+      >
+        Consulta
+      </Link>
     </div>
   </nav>
 

@@ -7,6 +7,8 @@ const DesarrolladoresController = () => import('#controllers/admin/desarrollador
 const HabilidadesController = () => import('#controllers/admin/habilidades_controller')
 const ProyectosController = () => import('#controllers/admin/proyectos_controller')
 const RequerimientosController = () => import('#controllers/admin/requerimientos_controller')
+const AsignacionController = () => import('#controllers/admin/asignacion_controller')
+const ConsultaController = () => import('#controllers/consulta_controller')
 
 router.get('/', async ({ response }) => response.redirect('/dashboard'))
 
@@ -39,10 +41,29 @@ router
   })
   .use(middleware.auth())
 
+// Panel de consulta de solo lectura para admin y rrhh
+router
+  .group(() => {
+    router.get('/consulta', [ConsultaController, 'index']).as('consulta.index')
+  })
+  .use([middleware.auth(), middleware.consulta()])
+
 // Panel de administración exclusivo para administradores
 router
   .group(() => {
     router.get('/', [AdminController, 'index']).as('admin.index')
+
+    // Motor de Asignación (Core)
+    router.get('/asignacion', [AsignacionController, 'index']).as('admin.asignacion.index')
+    router
+      .post('/asignacion/generar', [AsignacionController, 'generar'])
+      .as('admin.asignacion.generar')
+    router
+      .post('/asignacion/aprobar', [AsignacionController, 'aprobar'])
+      .as('admin.asignacion.aprobar')
+    router
+      .post('/asignacion/rechazar', [AsignacionController, 'rechazar'])
+      .as('admin.asignacion.rechazar')
 
     // Endpoint JSON para dropdown dependiente
     router
