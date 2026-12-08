@@ -4,9 +4,17 @@ ERP interno para la gestion de desarrolladores, requerimientos tecnicos, proyect
 
 ## Enlace del Proyecto Desplegado en Produccion
 
-Espacio reservado para el enlace de la aplicacion en Render:
+https://proyecto-ingenieria-web-57k6.onrender.com
 
-https://tu-servicio-en-render.onrender.com
+## Enlace del Video Demostrativo
+
+https://youtu.be/qgyqcjW_xZI
+
+## Ultima Version v2.0.0
+https://github.com/johann122003/Proyecto-Ingenieria-WEB/releases/tag/v2.0.0
+
+## Primera Version v1.0.0
+https://github.com/johann122003/Proyecto-Ingenieria-WEB/releases/tag/v1.0.0
 
 ---
 
@@ -238,8 +246,8 @@ Para garantizar la integridad referencial y mejorar la experiencia de usuario:
 
 El sistema cuenta con un seeder que configura de forma idempotente al usuario administrador:
 
-- Correo: admin@erp.com
-- Clave: Admin12345!
+- Correo: admin@example.com
+- Clave: Admin123456
 - Rol: admin
 
 Para habilitar el usuario de Recursos Humanos con rol rrhh, define las variables RRHH_EMAIL y RRHH_PASSWORD en tu archivo .env o en Render y ejecuta el seeder.
